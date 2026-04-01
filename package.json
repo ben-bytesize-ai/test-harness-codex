@@ -1,0 +1,12 @@
+{
+  "name": "codex-monorepo-harness",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo starter with Codex multi-agent harness scripts",
+  "scripts": {
+    "task:new": "pwsh -File tooling/scripts/New-Task.ps1",
+    "task:route": "pwsh -File tooling/scripts/Route-Task.ps1",
+    "handoff:prepare": "pwsh -File tooling/scripts/Prepare-Handoff.ps1",
+    "check": "echo \"Add workspace lint/test commands\""
+  }
+}
