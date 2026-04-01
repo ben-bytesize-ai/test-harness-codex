@@ -12,7 +12,7 @@
 ### Automatic triggers
 
 1. `task:new` creates task spec (`tasks/TASK-xxx.md`)
-2. `task:route` reads task scope and recommends owner/model/effort
+2. `task:route` reads task scope and writes owner/model/effort back to the task file
 3. `handoff:prepare` creates a handoff artifact (`handoffs/TASK-xxx-<owner>.md`)
 4. CI (`.github/workflows/ci.yml`) runs checks on push/PR
 
@@ -45,4 +45,3 @@ All agent communication goes through files (stable audit trail):
 1. Automatic where deterministic: routing, artifact generation, CI checks
 2. HITL where risk is high: architecture, contracts, release
 3. Every action leaves a traceable artifact in repository
-

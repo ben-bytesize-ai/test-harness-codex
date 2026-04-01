@@ -24,6 +24,15 @@ if ($raw -match "(?i)architecture|migration|breaking|schema") {
   $effort = "high"
 }
 
+$updated = $raw
+$updated = [regex]::Replace($updated, "(?m)^Owner:\s*.*$", "Owner: $owner")
+$updated = [regex]::Replace($updated, "(?m)^Model:\s*.*$", "Model: $model")
+$updated = [regex]::Replace($updated, "(?m)^ReasoningEffort:\s*.*$", "ReasoningEffort: $effort")
+
+if ($updated -ne $raw) {
+  Set-Content -Path $TaskPath -Value $updated -Encoding UTF8
+}
+
 $result = @"
 Route Result
 -----------
@@ -31,6 +40,7 @@ Task: $TaskPath
 Owner: $owner
 Model: $model
 ReasoningEffort: $effort
+AppliedTo: $TaskPath
 
 Next:
 1) Run implementation with assigned owner/model.
@@ -38,4 +48,3 @@ Next:
 "@
 
 Write-Output $result
-
