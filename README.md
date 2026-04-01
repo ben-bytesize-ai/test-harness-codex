@@ -17,11 +17,13 @@ This repository is bootstrapped for Codex-centered multi-agent delivery.
 ```powershell
 npm run task:new -- -Id TASK-001 -Title "Bootstrap auth module" -Scope "packages/shared"
 npm run task:route -- -TaskPath tasks/TASK-001.md
+npm run task:route -- -TaskPath tasks/TASK-001.md -StartProgress
 npm run handoff:prepare -- -TaskId TASK-001 -Owner worker-a -Summary "Implemented auth skeleton"
 pnpm run check
 ```
 
 `task:route` automatically updates `Owner`, `Model`, and `ReasoningEffort` fields in the task file.
+`-StartProgress` also changes `Status: Draft` to `Status: In Progress`.
 
 See `docs/ops/agent-orchestration.md` for trigger rules and HITL gates.
 

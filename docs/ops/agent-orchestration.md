@@ -12,7 +12,7 @@
 ### Automatic triggers
 
 1. `task:new` creates task spec (`tasks/TASK-xxx.md`)
-2. `task:route` reads task scope and writes owner/model/effort back to the task file
+2. `task:route` reads task scope and writes owner/model/effort back to the task file (`-StartProgress` updates status to `In Progress`)
 3. `handoff:prepare` creates a handoff artifact (`handoffs/TASK-xxx-<owner>.md`)
 4. CI (`.github/workflows/ci.yml`) runs checks on push/PR
 

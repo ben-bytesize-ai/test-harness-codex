@@ -59,7 +59,28 @@ Human-in-the-loop (required):
 4. Include validation evidence in every handoff.
 5. Escalate uncertain high-risk decisions to lead-agent + human.
 
-## 6) Repository Map
+## 6) File Ownership
+
+1. `worker-a` owns `apps/frontend/**`.
+2. `worker-b` owns `apps/backend/**` and `packages/shared/**`.
+3. `lead-agent` owns `docs/ops/**` and architecture-impacting cross-cutting changes.
+4. On ownership conflicts, pause and route decision to `lead-agent` before editing.
+
+## 7) HITL Approval Gates
+
+1. Explicit human approval is required for schema migrations and API contract changes.
+2. Explicit human approval is required for authentication/authorization/security-sensitive logic.
+3. Explicit human approval is required for production release, infra, and deployment changes.
+4. UI copy/style-only changes and non-breaking tests can proceed without explicit approval.
+
+## 8) Review Blockers
+
+1. Any `P0`/`P1` review finding blocks merge.
+2. Any failing `pnpm run check` blocks merge.
+3. Missing validation evidence in `handoffs/*.md` blocks merge.
+4. Untested contract/scheme changes block merge until tests are added.
+
+## 9) Repository Map
 
 - `apps/`: deployable applications
 - `packages/`: shared libraries
@@ -68,4 +89,3 @@ Human-in-the-loop (required):
 - `tasks/`: task specs
 - `handoffs/`: handoff artifacts
 - `docs/ops/`: operations docs
-

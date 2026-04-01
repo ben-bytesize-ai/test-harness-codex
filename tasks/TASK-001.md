@@ -1,6 +1,6 @@
 # TASK-001 - Bootstrap auth module
 
-Status: Draft
+Status: In Progress
 Owner: worker-b
 Model: GPT-5.3-Codex
 ReasoningEffort: medium
@@ -18,4 +18,5 @@ packages/shared
 ## Notes
 
 - Add constraints and risk notes here.
+
 
